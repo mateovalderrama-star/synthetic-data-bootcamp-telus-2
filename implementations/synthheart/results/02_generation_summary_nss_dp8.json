@@ -1,0 +1,89 @@
+{
+  "run_mode": "nss_dp8",
+  "generator": "nemo-safe-synthesizer",
+  "nss_version": "0.1.17",
+  "nss_overrides": {
+    "replace_pii": null,
+    "data": {
+      "random_state": 42
+    },
+    "generation": {
+      "num_records": 82270,
+      "structured_generation": {
+        "enabled": true
+      }
+    },
+    "privacy": {
+      "dp_enabled": true,
+      "epsilon": 8.0
+    },
+    "training": {
+      "batch_size": 16
+    }
+  },
+  "train_rows": 41135,
+  "train_rows_seen": 39135,
+  "stage_minutes": {
+    "process_data": 0.03,
+    "train": 8.27,
+    "generate": 13.86,
+    "evaluate": 0.15,
+    "save_results": 0.0
+  },
+  "train_minutes": 8.27,
+  "sample_minutes": {
+    "synth_scale_2": 13.86
+  },
+  "generated_rows_per_second": 98.9,
+  "adapter_mb": 61.4,
+  "filter": {
+    "synth_scale_1": {
+      "generated": 41135,
+      "kept": 41120,
+      "pass_rate": 0.9996,
+      "rules_failed": {
+        "ap_hi <= ap_lo": 15
+      }
+    },
+    "synth_scale_2": {
+      "generated": 82270,
+      "kept": 82251,
+      "pass_rate": 0.9998,
+      "rules_failed": {
+        "ap_hi <= ap_lo": 19
+      }
+    }
+  },
+  "nss_summary": {
+    "synthetic_data_quality_score": 8.7,
+    "column_correlation_stability_score": 8.8,
+    "deep_structure_stability_score": 8.1,
+    "column_distribution_stability_score": 9.1,
+    "text_semantic_similarity_score": null,
+    "text_structure_similarity_score": null,
+    "autocorrelation_similarity_score": null,
+    "data_privacy_score": 9.6,
+    "membership_inference_protection_score": 10.0,
+    "attribute_inference_protection_score": 9.1,
+    "num_valid_records": 82294,
+    "num_invalid_records": 0,
+    "num_prompts": 51487,
+    "valid_record_fraction": 1.0,
+    "num_completion_tokens": 5742885,
+    "num_valid_record_tokens": 5013053,
+    "num_invalid_record_tokens": 0,
+    "num_non_record_tokens": 729832,
+    "valid_record_token_fraction": 0.8729154423255907,
+    "tokens_per_prompt": 111.54048594790918,
+    "tokens_per_second": 7666.542853673433,
+    "valid_tokens_per_second": 6692.2436462224405,
+    "tokenization_overhead_sec": 12.308349762111902,
+    "timing": {
+      "total_time_sec": 1336.5481642447412,
+      "pii_replacer_time_sec": null,
+      "training_time_sec": 465.81987608224154,
+      "generation_time_sec": 749.0840538702905,
+      "evaluation_time_sec": 6.748211529105902
+    }
+  }
+}

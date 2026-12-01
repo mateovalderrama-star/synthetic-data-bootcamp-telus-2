@@ -1,0 +1,32 @@
+{
+  "synthetic_data_quality_score": 8.7,
+  "column_correlation_stability_score": 8.8,
+  "deep_structure_stability_score": 8.1,
+  "column_distribution_stability_score": 9.1,
+  "text_semantic_similarity_score": null,
+  "text_structure_similarity_score": null,
+  "autocorrelation_similarity_score": null,
+  "data_privacy_score": 9.6,
+  "membership_inference_protection_score": 10.0,
+  "attribute_inference_protection_score": 9.1,
+  "num_valid_records": 82294,
+  "num_invalid_records": 0,
+  "num_prompts": 51487,
+  "valid_record_fraction": 1.0,
+  "num_completion_tokens": 5742885,
+  "num_valid_record_tokens": 5013053,
+  "num_invalid_record_tokens": 0,
+  "num_non_record_tokens": 729832,
+  "valid_record_token_fraction": 0.8729154423255907,
+  "tokens_per_prompt": 111.54048594790918,
+  "tokens_per_second": 7666.542853673433,
+  "valid_tokens_per_second": 6692.2436462224405,
+  "tokenization_overhead_sec": 12.308349762111902,
+  "timing": {
+    "total_time_sec": 1336.5481642447412,
+    "pii_replacer_time_sec": null,
+    "training_time_sec": 465.81987608224154,
+    "generation_time_sec": 749.0840538702905,
+    "evaluation_time_sec": 6.748211529105902
+  }
+}

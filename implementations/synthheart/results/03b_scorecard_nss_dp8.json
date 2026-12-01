@@ -1,0 +1,651 @@
+{
+  "run_mode": "nss_dp8",
+  "scored": "synth_scale_1",
+  "rows": {
+    "train": 39135,
+    "holdout": 13712,
+    "test": 13712,
+    "synth_scale_1": 41120,
+    "synth_scale_2": 82251
+  },
+  "acceptance": {
+    "rule_pass_rate": {
+      "value": 0.9996,
+      "target": ">= 0.98",
+      "pass": true
+    },
+    "alpha_precision": {
+      "value": 0.8203,
+      "target": ">= 0.90",
+      "pass": false
+    },
+    "columns_differing": {
+      "value": 5.0,
+      "target": "<= 1",
+      "pass": false
+    },
+    "correlation_gap": {
+      "value": 0.5282,
+      "target": "<= 0.10",
+      "pass": false
+    },
+    "tstr_auc": {
+      "value": 0.7668,
+      "target": ">= 0.781",
+      "pass": false
+    },
+    "mia_auc": {
+      "value": 0.5051,
+      "target": "<= 0.55",
+      "pass": true
+    },
+    "dcr_score": {
+      "value": 0.7384,
+      "target": "0.74 +/- 0.02",
+      "pass": true
+    },
+    "exact_copies_vs_holdout": {
+      "value": 111.9,
+      "target": "<= 1.2 x holdout (115)",
+      "pass": true
+    }
+  },
+  "fidelity": {
+    "alpha_precision": {
+      "delta_precision_alpha_OC": 0.8203381457348495,
+      "delta_coverage_beta_OC": 0.4349491077892764,
+      "authenticity_OC": 0.4943912099143989,
+      "delta_precision_alpha_naive": 0.8701077466888123,
+      "delta_coverage_beta_naive": 0.424722967505643,
+      "authenticity_naive": 0.5348664877986458
+    },
+    "ks_tvd": {
+      "avg stat": 0.053817543646514754,
+      "stat err": 0.00955772630991898,
+      "avg ks": 0.06564210475163543,
+      "ks err": 0.007930712203304215,
+      "avg tvd": 0.04537142857142857,
+      "tvd err": 0.015120023215617638,
+      "avg pval": 0.08333333333333333,
+      "pval err": 0.03618816709481997,
+      "num sigs": 5,
+      "frac sigs": 0.4166666666666667,
+      "sigs cols": [
+        "age",
+        "height",
+        "weight",
+        "ap_hi",
+        "ap_lo"
+      ]
+    },
+    "ci_overlap": {
+      "avg overlap": 0.0,
+      "overlap err": 0.0,
+      "num non-overlaps": 5.0,
+      "frac non-overlaps": 1.0
+    },
+    "correlation": {
+      "corr_mat_diff": 0.5281762738397225,
+      "corr_mat_dims": 12,
+      "largest_pair_gaps": {
+        "gender x height": 0.2752,
+        "weight x ap_hi": 0.1205,
+        "weight x ap_lo": 0.1118,
+        "gender x smoke": 0.0902,
+        "cardio x ap_hi": 0.0763
+      }
+    },
+    "cardio_rate": {
+      "real_train": 0.4953,
+      "synthetic": 0.393
+    },
+    "correlation_matrices": {
+      "real": {
+        "gender": {
+          "gender": 1.0,
+          "cholesterol": 0.0014,
+          "gluc": 0.0007,
+          "smoke": 0.1186,
+          "alco": 0.0297,
+          "active": 0.0,
+          "cardio": 0.0,
+          "age": 0.0006,
+          "height": 0.2759,
+          "weight": 0.0255,
+          "ap_hi": 0.0042,
+          "ap_lo": 0.0052
+        },
+        "cholesterol": {
+          "gender": 0.0014,
+          "cholesterol": 1.0,
+          "gluc": 0.1581,
+          "smoke": 0.0004,
+          "alco": 0.0019,
+          "active": 0.0001,
+          "cardio": 0.0476,
+          "age": 0.0255,
+          "height": 0.0033,
+          "weight": 0.0199,
+          "ap_hi": 0.0394,
+          "ap_lo": 0.026
+        },
+        "gluc": {
+          "gender": 0.0007,
+          "cholesterol": 0.1581,
+          "gluc": 1.0,
+          "smoke": 0.0005,
+          "alco": 0.0012,
+          "active": 0.0001,
+          "cardio": 0.008,
+          "age": 0.0105,
+          "height": 0.0004,
+          "weight": 0.0138,
+          "ap_hi": 0.0105,
+          "ap_lo": 0.0063
+        },
+        "smoke": {
+          "gender": 0.1186,
+          "cholesterol": 0.0004,
+          "gluc": 0.0005,
+          "smoke": 1.0,
+          "alco": 0.1171,
+          "active": 0.0005,
+          "cardio": 0.0003,
+          "age": 0.0018,
+          "height": 0.0387,
+          "weight": 0.0042,
+          "ap_hi": 0.0007,
+          "ap_lo": 0.0008
+        },
+        "alco": {
+          "gender": 0.0297,
+          "cholesterol": 0.0019,
+          "gluc": 0.0012,
+          "smoke": 0.1171,
+          "alco": 1.0,
+          "active": 0.0006,
+          "cardio": 0.0,
+          "age": 0.0007,
+          "height": 0.0104,
+          "weight": 0.0047,
+          "ap_hi": 0.0011,
+          "ap_lo": 0.0014
+        },
+        "active": {
+          "gender": 0.0,
+          "cholesterol": 0.0001,
+          "gluc": 0.0001,
+          "smoke": 0.0005,
+          "alco": 0.0006,
+          "active": 1.0,
+          "cardio": 0.0012,
+          "age": 0.0,
+          "height": 0.0002,
+          "weight": 0.0002,
+          "ap_hi": 0.0,
+          "ap_lo": 0.0
+        },
+        "cardio": {
+          "gender": 0.0,
+          "cholesterol": 0.0476,
+          "gluc": 0.008,
+          "smoke": 0.0003,
+          "alco": 0.0,
+          "active": 0.0012,
+          "cardio": 1.0,
+          "age": 0.0585,
+          "height": 0.0002,
+          "weight": 0.0333,
+          "ap_hi": 0.1832,
+          "ap_lo": 0.1145
+        },
+        "age": {
+          "gender": 0.0006,
+          "cholesterol": 0.0255,
+          "gluc": 0.0105,
+          "smoke": 0.0018,
+          "alco": 0.0007,
+          "active": 0.0,
+          "cardio": 0.0585,
+          "age": 1.0,
+          "height": -0.0925,
+          "weight": 0.0536,
+          "ap_hi": 0.2089,
+          "ap_lo": 0.1569
+        },
+        "height": {
+          "gender": 0.2759,
+          "cholesterol": 0.0033,
+          "gluc": 0.0004,
+          "smoke": 0.0387,
+          "alco": 0.0104,
+          "active": 0.0002,
+          "cardio": 0.0002,
+          "age": -0.0925,
+          "height": 1.0,
+          "weight": 0.3152,
+          "ap_hi": 0.0236,
+          "ap_lo": 0.0398
+        },
+        "weight": {
+          "gender": 0.0255,
+          "cholesterol": 0.0199,
+          "gluc": 0.0138,
+          "smoke": 0.0042,
+          "alco": 0.0047,
+          "active": 0.0002,
+          "cardio": 0.0333,
+          "age": 0.0536,
+          "height": 0.3152,
+          "weight": 1.0,
+          "ap_hi": 0.2747,
+          "ap_lo": 0.2572
+        },
+        "ap_hi": {
+          "gender": 0.0042,
+          "cholesterol": 0.0394,
+          "gluc": 0.0105,
+          "smoke": 0.0007,
+          "alco": 0.0011,
+          "active": 0.0,
+          "cardio": 0.1832,
+          "age": 0.2089,
+          "height": 0.0236,
+          "weight": 0.2747,
+          "ap_hi": 1.0,
+          "ap_lo": 0.734
+        },
+        "ap_lo": {
+          "gender": 0.0052,
+          "cholesterol": 0.026,
+          "gluc": 0.0063,
+          "smoke": 0.0008,
+          "alco": 0.0014,
+          "active": 0.0,
+          "cardio": 0.1145,
+          "age": 0.1569,
+          "height": 0.0398,
+          "weight": 0.2572,
+          "ap_hi": 0.734,
+          "ap_lo": 1.0
+        }
+      },
+      "synthetic": {
+        "gender": {
+          "gender": 1.0,
+          "cholesterol": 0.0006,
+          "gluc": 0.0023,
+          "smoke": 0.0284,
+          "alco": 0.0197,
+          "active": 0.0001,
+          "cardio": 0.0012,
+          "age": 0.0001,
+          "height": 0.0008,
+          "weight": 0.001,
+          "ap_hi": 0.0001,
+          "ap_lo": 0.0003
+        },
+        "cholesterol": {
+          "gender": 0.0006,
+          "cholesterol": 1.0,
+          "gluc": 0.1568,
+          "smoke": 0.0056,
+          "alco": 0.0041,
+          "active": 0.0009,
+          "cardio": 0.0384,
+          "age": 0.0119,
+          "height": 0.001,
+          "weight": 0.0036,
+          "ap_hi": 0.0348,
+          "ap_lo": 0.0216
+        },
+        "gluc": {
+          "gender": 0.0023,
+          "cholesterol": 0.1568,
+          "gluc": 1.0,
+          "smoke": 0.0034,
+          "alco": 0.0067,
+          "active": 0.0011,
+          "cardio": 0.0145,
+          "age": 0.0041,
+          "height": 0.0004,
+          "weight": 0.0016,
+          "ap_hi": 0.0079,
+          "ap_lo": 0.006
+        },
+        "smoke": {
+          "gender": 0.0284,
+          "cholesterol": 0.0056,
+          "gluc": 0.0034,
+          "smoke": 1.0,
+          "alco": 0.114,
+          "active": 0.0,
+          "cardio": 0.002,
+          "age": 0.0003,
+          "height": 0.0,
+          "weight": 0.0004,
+          "ap_hi": 0.0004,
+          "ap_lo": 0.0001
+        },
+        "alco": {
+          "gender": 0.0197,
+          "cholesterol": 0.0041,
+          "gluc": 0.0067,
+          "smoke": 0.114,
+          "alco": 1.0,
+          "active": 0.0002,
+          "cardio": 0.0019,
+          "age": 0.0001,
+          "height": 0.0,
+          "weight": 0.0004,
+          "ap_hi": 0.0003,
+          "ap_lo": 0.0003
+        },
+        "active": {
+          "gender": 0.0001,
+          "cholesterol": 0.0009,
+          "gluc": 0.0011,
+          "smoke": 0.0,
+          "alco": 0.0002,
+          "active": 1.0,
+          "cardio": 0.0162,
+          "age": 0.0024,
+          "height": 0.0025,
+          "weight": 0.0,
+          "ap_hi": 0.0099,
+          "ap_lo": 0.0053
+        },
+        "cardio": {
+          "gender": 0.0012,
+          "cholesterol": 0.0384,
+          "gluc": 0.0145,
+          "smoke": 0.002,
+          "alco": 0.0019,
+          "active": 0.0162,
+          "cardio": 1.0,
+          "age": 0.0568,
+          "height": 0.0002,
+          "weight": 0.012,
+          "ap_hi": 0.1068,
+          "ap_lo": 0.0581
+        },
+        "age": {
+          "gender": 0.0001,
+          "cholesterol": 0.0119,
+          "gluc": 0.0041,
+          "smoke": 0.0003,
+          "alco": 0.0001,
+          "active": 0.0024,
+          "cardio": 0.0568,
+          "age": 1.0,
+          "height": -0.0339,
+          "weight": 0.0665,
+          "ap_hi": 0.1493,
+          "ap_lo": 0.1173
+        },
+        "height": {
+          "gender": 0.0008,
+          "cholesterol": 0.001,
+          "gluc": 0.0004,
+          "smoke": 0.0,
+          "alco": 0.0,
+          "active": 0.0025,
+          "cardio": 0.0002,
+          "age": -0.0339,
+          "height": 1.0,
+          "weight": 0.2934,
+          "ap_hi": 0.0792,
+          "ap_lo": 0.0778
+        },
+        "weight": {
+          "gender": 0.001,
+          "cholesterol": 0.0036,
+          "gluc": 0.0016,
+          "smoke": 0.0004,
+          "alco": 0.0004,
+          "active": 0.0,
+          "cardio": 0.012,
+          "age": 0.0665,
+          "height": 0.2934,
+          "weight": 1.0,
+          "ap_hi": 0.1542,
+          "ap_lo": 0.1453
+        },
+        "ap_hi": {
+          "gender": 0.0001,
+          "cholesterol": 0.0348,
+          "gluc": 0.0079,
+          "smoke": 0.0004,
+          "alco": 0.0003,
+          "active": 0.0099,
+          "cardio": 0.1068,
+          "age": 0.1493,
+          "height": 0.0792,
+          "weight": 0.1542,
+          "ap_hi": 1.0,
+          "ap_lo": 0.6921
+        },
+        "ap_lo": {
+          "gender": 0.0003,
+          "cholesterol": 0.0216,
+          "gluc": 0.006,
+          "smoke": 0.0001,
+          "alco": 0.0003,
+          "active": 0.0053,
+          "cardio": 0.0581,
+          "age": 0.1173,
+          "height": 0.0778,
+          "weight": 0.1453,
+          "ap_hi": 0.6921,
+          "ap_lo": 1.0
+        }
+      }
+    },
+    "mutual_information": {
+      "mutual_inf_diff": 0.13616978810597521,
+      "mi_mat_dims": 7
+    }
+  },
+  "utility": {
+    "trtr_auc": 0.8014,
+    "trtr_auc_refit": 0.8007,
+    "tstr_auc": {
+      "synth_scale_1": 0.7668,
+      "synth_scale_2": 0.7679
+    },
+    "tstr_accuracy": {
+      "synth_scale_1": 0.6946,
+      "synth_scale_2": 0.6941
+    },
+    "auc_gap": {
+      "synth_scale_1": 0.0346,
+      "synth_scale_2": 0.0335
+    },
+    "f1_difference": {
+      "random_forest_real_train_f1": 0.7918657163647523,
+      "random_forest_synthetic_train_f1": 0.663697165312137,
+      "adaboost_real_train_f1": 0.714292299384259,
+      "adaboost_synthetic_train_f1": 0.6864860894030941,
+      "svm_real_train_f1": 0.7306955624955942,
+      "svm_synthetic_train_f1": 0.6496024830424686,
+      "logreg_real_train_f1": 0.7253934389718121,
+      "logreg_synthetic_train_f1": 0.6795782378337655,
+      "mean_f1_difference": -0.07072076040623812,
+      "f1_difference_standard_error": 0.0017905100422885727,
+      "random_forest_real_train_f1_holdout": 0.7248185077062488,
+      "random_forest_synthetic_train_f1_holdout": 0.6651869810781197,
+      "adaboost_real_train_f1_holdout": 0.7202500063264927,
+      "adaboost_synthetic_train_f1_holdout": 0.692868066963099,
+      "svm_real_train_f1_holdout": 0.7269132932166302,
+      "svm_synthetic_train_f1_holdout": 0.6484998231932162,
+      "logreg_real_train_f1_holdout": 0.7253776574281281,
+      "logreg_synthetic_train_f1_holdout": 0.6765097737609489,
+      "mean_f1_difference_holdout": -0.053573704920529014,
+      "f1_difference_standard_error_holdout": 0.010653107805064807
+    }
+  },
+  "privacy": {
+    "dcr": {
+      "dcr_score": 0.7384241223335266,
+      "ideal": 0.7405
+    },
+    "median_dcr": {
+      "median_dcr_score": 1.0213017596470824
+    },
+    "nndr": {
+      "mean_nndr": 0.7787086935762285,
+      "nndr_standard_error": 0.0009981150545990542,
+      "privacy_loss": -0.011261280659616513,
+      "privacy_loss_standard_error": 0.0013711638674123886
+    },
+    "hitting_rate": {
+      "train": 0.40886674332438994,
+      "train_sample_holdout_size": 0.3468494749124854,
+      "holdout": 0.3682176196032672
+    },
+    "epsilon_identifiability": {
+      "epsilon_identifiability_risk": 0.4073080362846557,
+      "privacy_loss": -0.22921471750764305
+    },
+    "exact_copies": {
+      "train": 302,
+      "train_sample_holdout_size": 100,
+      "train_sample_holdout_size_mean": 111.9,
+      "train_sample_holdout_size_range": [
+        100,
+        134
+      ],
+      "holdout": 115,
+      "real_holdout_rows_matching_real_train": 154,
+      "synthetic_rows": 41120
+    },
+    "mia": {
+      "auc": 0.5051,
+      "tpr_at_10pct_fpr": 0.1005,
+      "accuracy": 0.5056,
+      "mean_dcr_members": 0.0675,
+      "mean_dcr_non_members": 0.0687,
+      "candidates_per_class": 13712
+    }
+  },
+  "relationships": {
+    "risk_curves": {
+      "systolic BP": {
+        "real": {
+          "<120": 0.228,
+          "120-139": 0.416,
+          ">=140": 0.838
+        },
+        "synthetic": {
+          "<120": 0.284,
+          "120-139": 0.286,
+          ">=140": 0.664
+        }
+      },
+      "age": {
+        "real": {
+          "<50": 0.363,
+          "50-59": 0.509,
+          ">=60": 0.672
+        },
+        "synthetic": {
+          "<50": 0.25,
+          "50-59": 0.406,
+          ">=60": 0.582
+        }
+      },
+      "cholesterol": {
+        "real": {
+          "above normal": 0.603,
+          "normal": 0.437,
+          "well above": 0.757
+        },
+        "synthetic": {
+          "above normal": 0.597,
+          "normal": 0.351,
+          "well above": 0.633
+        }
+      }
+    },
+    "bp_age_table": {
+      "real": {
+        "<50": {
+          "<120": 0.146,
+          "120-139": 0.298,
+          ">=140": 0.852
+        },
+        "50-59": {
+          "<120": 0.255,
+          "120-139": 0.423,
+          ">=140": 0.828
+        },
+        ">=60": {
+          "<120": 0.464,
+          "120-139": 0.59,
+          ">=140": 0.846
+        }
+      },
+      "synthetic": {
+        "<50": {
+          "<120": 0.182,
+          "120-139": 0.176,
+          ">=140": 0.514
+        },
+        "50-59": {
+          "<120": 0.312,
+          "120-139": 0.296,
+          ">=140": 0.684
+        },
+        ">=60": {
+          "<120": 0.443,
+          "120-139": 0.47,
+          ">=140": 0.749
+        }
+      },
+      "max_abs_diff": 0.338
+    },
+    "importance": {
+      "spearman": 0.776,
+      "top3_real": [
+        "ap_hi",
+        "age",
+        "cholesterol"
+      ],
+      "top3_synthetic": [
+        "ap_hi",
+        "age",
+        "cholesterol"
+      ],
+      "values": {
+        "real": {
+          "height": -0.0001,
+          "gender": 0.0001,
+          "alco": 0.0004,
+          "weight": 0.0007,
+          "smoke": 0.0009,
+          "gluc": 0.0015,
+          "ap_lo": 0.0023,
+          "active": 0.0023,
+          "bmi": 0.0032,
+          "cholesterol": 0.0307,
+          "age": 0.0369,
+          "ap_hi": 0.181
+        },
+        "synthetic": {
+          "height": -0.0011,
+          "gender": 0.0011,
+          "alco": -0.0011,
+          "weight": 0.0035,
+          "smoke": -0.0011,
+          "gluc": 0.0002,
+          "ap_lo": 0.0043,
+          "active": 0.006,
+          "bmi": 0.0009,
+          "cholesterol": 0.0137,
+          "age": 0.0524,
+          "ap_hi": 0.1322
+        }
+      }
+    }
+  }
+}
