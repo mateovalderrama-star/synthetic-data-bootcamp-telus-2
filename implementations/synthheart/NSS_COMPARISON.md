@@ -49,7 +49,7 @@ number: check `stage_minutes` in `results/02_generation_summary_nss_smoke.json` 
 | `setup_nss.sh`: torch cannot see the GPU | `CUDA=130 bash setup_nss.sh` (needs driver 580.65.06+) |
 | `setup_nss.sh`: Hugging Face download fails | The AI Factory blocks huggingface.co. Download `HuggingFaceTB/SmolLM3-3B` elsewhere, copy it into `~/.cache/huggingface`, then `export HF_HUB_OFFLINE=1` |
 | "kernels package not installed" or a Kernels Hub error | add `--set training.attn_implementation=sdpa` |
-| "Generation stopped prematurely ..." | the model is under-trained: add `--set training.num_input_records_to_sample=82270`, or `--set generation.use_structured_generation=true` |
+| "Generation stopped prematurely ..." | the model is under-trained: add `--set training.num_input_records_to_sample=82270`, or `--set generation.structured_generation.enabled=true` |
 | Out of memory in generation | another job is on the GPU. vLLM reserves about 80% of the card. Check `nvidia-smi` |
 | "Unable to automatically determine a noise multiplier" (DP arm) | raise epsilon: `--set privacy.epsilon=12.0` |
 | An arm failed half-way | fix it, launch `run_nss_comparison.sh` again. Finished arms are skipped |
@@ -166,7 +166,7 @@ Expectations from how the methods work. The runs confirm or correct them.
 2. **Privacy budget sweep**: `nss_dp4`, `nss_dp16` next to `nss_dp8`, for a privacy-utility curve with three points.
    ```bash
    .venv-nss/bin/python 05_nss_generate.py --name nss_dp4 --set privacy.dp_enabled=true --set privacy.epsilon=4.0 \
-       --set training.batch_size=16 --set generation.use_structured_generation=true
+       --set training.batch_size=16 --set generation.structured_generation.enabled=true
    ```
 3. **Small-clinic test**: train both on 2,000 patients. A pre-trained language model may hold up better with little
    data than a diffusion model trained from scratch. This needs a small change to how notebook 02 picks its train

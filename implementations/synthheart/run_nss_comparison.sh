@@ -17,7 +17,7 @@ for arm in ${ARMS:-default dp8 3pass}; do
     case "$arm" in
         default) args=() ;;   # NSS as shipped: SmolLM3-3B + LoRA, 25,000 training records, no differential privacy
         dp8)     args=(--set privacy.dp_enabled=true --set privacy.epsilon=8.0   # DP-SGD, NVIDIA's default budget
-                       --set training.batch_size=16 --set generation.use_structured_generation=true) ;;  # their DP tutorial settings
+                       --set training.batch_size=16 --set generation.structured_generation.enabled=true) ;;  # their DP tutorial settings
         3pass)   args=(--set training.num_input_records_to_sample=$(( 3 * TRAIN_ROWS ))) ;;  # ~3 passes over train instead of ~0.6
         *)       echo "unknown arm: $arm"; continue ;;
     esac
